@@ -147,10 +147,9 @@ getTotal() {
    * HINT: same `reduce` shape as getTotal, just adding up quantities
    * instead of price times quantity.
    */
-  getItemCount() {
-    // TODO: replace this line
-    return 0;
-  },
+getItemCount() {
+  return this.items.reduce((count, i) => count + i.quantity, 0);
+},
 
   // Provided for you — this turns your `items` array into the actual HTML
   // in the cart panel. You shouldn't need to change this function; call it
