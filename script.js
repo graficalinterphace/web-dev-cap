@@ -397,13 +397,19 @@ checkoutForm.addEventListener("submit", (event) => {
   // Always the first line in a form submit handler — stops the browser
   // from doing its default "reload the page" behavior.
   event.preventDefault();
+  
 
   // TODO 6a: If the cart is empty (cart.items.length === 0), set
   //          checkoutMessage.textContent to something like "Your cart is
   //          empty — add something before checking out." and return early.
   //          Tip: checkoutMessage.className = "checkout-message checkout-error";
   //          adds the red error styling already defined in styles.css.
-
+  if (cart.items.length === 0) {
+    checkoutMessage.textContent =
+      "Your cart is empty — add something before checking out.";
+    checkoutMessage.className = "checkout-message checkout-error";
+    return;
+  }
   // TODO 6b: If the form isn't valid — checkoutForm.checkValidity() returns
   //          true or false — show a validation error message the same way,
   //          and return early. This catches empty required fields and a
