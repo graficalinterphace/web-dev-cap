@@ -107,7 +107,7 @@ const cart = {
       return;
     }
 
-    inCart.quantity -= 1;
+    inCart.quantity--;
     if (inCart.quantity <= 0) {
       this.items = this.items.filter(i => i.id !== id);
     }
@@ -120,9 +120,10 @@ const cart = {
    * HINT: this is the shortest one — one line to rebuild `this.items`
    * without the matching id, plus a call to `this.render()`.
    */
-  removeItem(id) {
-    // TODO: your code here
-  },
+removeItem(id) {
+  this.items = this.items.filter(i => i.id !== id);
+  this.render();
+},
 
   /**
    * TODO 4: Calculate the cart's grand total across every item.
