@@ -134,10 +134,9 @@ removeItem(id) {
    * HINT: `this.items.reduce((sum, i) => ... , 0)` is built exactly
    * for "combine every item in an array into one single number."
    */
-  getTotal() {
-    // TODO: replace this line
-    return 0;
-  },
+getTotal() {
+  return this.items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+},
 
   /**
    * TODO 5: Calculate the total NUMBER of items in the cart.
