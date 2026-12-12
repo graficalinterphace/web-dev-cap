@@ -72,9 +72,9 @@ const cart = {
    * of this exact find-or-push pattern, applied to a different scenario.
    */
   addItem(product) {
-    const existing = this.items.find(i => i.id === product.id);
-    if (existing) {
-      existing.quantity++;
+    const inCart = this.items.find(i => i.id === product.id);
+    if (inCart) {
+      inCart.quantity++;
     } else {
       this.items.push({
         id: product.id,
@@ -101,7 +101,17 @@ const cart = {
    *   - Don't forget to call `this.render()`.
    */
   decreaseItem(id) {
-    // TODO: your code here
+    const inCart = this.items.find(i => i.id === id);
+    if (!inCart) {
+      console.warn(`decreaseItem called, but item ${id} was not in the cart.`);
+      return;
+    }
+
+    inCart.quantity -= 1;
+    if (inCart.quantity <= 0) {
+      this.items = this.items.filter(i => i.id !== id);
+    }
+    this.render();
   },
 
   /**
